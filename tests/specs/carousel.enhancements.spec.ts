@@ -538,6 +538,23 @@ test.describe("rotation @enhancement", () => {
     await expect.poll(() => lastAction(page)).not.toBe(pausedAt)
   })
 
+  test("with pause-on-hover off, rotation keeps going under the mouse @enhancement", async ({
+    page,
+    open,
+  }) => {
+    await open("carousel", {
+      playing: "",
+      interval: "300",
+      "no-pause-on-hover": "",
+    })
+    await page.getByRole("region", { name: carouselFixture.label }).hover()
+    await expect(
+      page.getByRole("region", { name: carouselFixture.label })
+    ).not.toHaveAttribute("data-paused", "")
+    const startedAt = await lastAction(page)
+    await expect.poll(() => lastAction(page)).not.toBe(startedAt)
+  })
+
   test("pressing Next stops rotation @enhancement", async ({ page, open }) => {
     await open("carousel", { playing: "", interval: "400" })
     await nextButton(page).click()
