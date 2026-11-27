@@ -32,7 +32,7 @@ function defineCarouselElements() {
     root: {
       tag: "ui-carousel",
       display: "block",
-      defaults: { drag: true },
+      defaults: { drag: true, pauseOnHover: true },
       // `page` and `playing` are live: setting the property or the attribute
       // pages or rotates, like a controller, and fires the change event.
       state: {
