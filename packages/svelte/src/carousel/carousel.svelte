@@ -33,6 +33,7 @@ A region of slides that scroll a page at a time. Name it with `aria-label`.
     playing = $bindable(),
     defaultPlaying,
     interval,
+    pauseOnHover,
     orientation,
     align,
     slidesPerPage,
@@ -58,6 +59,8 @@ A region of slides that scroll a page at a time. Name it with `aria-label`.
     defaultPlaying?: boolean
     /** How long each page shows while rotating, in ms. */
     interval?: number
+    /** Whether hovering the carousel pauses rotation. */
+    pauseOnHover?: boolean
     /** Which way the slides scroll, and which arrow keys page. */
     orientation?: CarouselOrientation
     /** Where a page lines up in the viewport. */
@@ -98,6 +101,7 @@ A region of slides that scroll a page at a time. Name it with `aria-label`.
     },
     defaultPlaying,
     interval,
+    pauseOnHover,
     orientation,
     align,
     slidesPerPage,
