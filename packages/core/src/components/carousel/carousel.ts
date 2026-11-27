@@ -153,10 +153,17 @@ type CarouselOptions = {
     details: ChangeDetails<CarouselPlayingChangeReason>
   ) => void
   /**
-   * How long each page shows while rotating, in ms. Hovering, a hidden tab and scrolling the carousel out of view pause it.
+   * How long each page shows while rotating, in ms. Hovering pauses it unless
+   * `pauseOnHover` is off; a hidden tab and scrolling the carousel out of view pause it.
    * @defaultValue 5000
    */
   interval?: number
+  /**
+   * Whether hovering the carousel pauses rotation. Turn it off for a carousel
+   * that fills much of the page, so rotation keeps going under the mouse.
+   * @defaultValue true
+   */
+  pauseOnHover?: boolean
   /**
    * Which way the slides scroll, and which arrow keys page.
    * @defaultValue "horizontal"
@@ -384,6 +391,7 @@ const carouselPrimitive = /* @__PURE__ */ definePrimitive({
     defaultPlaying: "boolean",
     onPlayingChange: "callback",
     interval: "number",
+    pauseOnHover: "boolean",
     orientation: "string",
     align: "string",
     slidesPerPage: slidesPerPageAttribute,
@@ -406,6 +414,7 @@ const carouselPrimitive = /* @__PURE__ */ definePrimitive({
     drag: true,
     disabled: false,
     interval: 5000,
+    pauseOnHover: true,
     pageCount: null,
     snapping: true,
     indicators: [],
@@ -436,6 +445,7 @@ const carouselPrimitive = /* @__PURE__ */ definePrimitive({
       inView: [],
     }),
     interval: options.interval ?? 5000,
+    pauseOnHover: options.pauseOnHover ?? true,
     ...(options.page === undefined ? {} : { page: options.page }),
     ...(options.playing === undefined ? {} : { playing: options.playing }),
   }),

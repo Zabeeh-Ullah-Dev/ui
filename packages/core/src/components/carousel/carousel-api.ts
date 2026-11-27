@@ -75,6 +75,7 @@ type State = {
   drag: boolean
   disabled: boolean
   interval: number
+  pauseOnHover: boolean
   pageCount: number | null
   // Off while the carousel moves itself, so the browser doesn't snap each frame.
   snapping: boolean
@@ -658,12 +659,12 @@ function carouselApiBody(
     const cleanups = [
       // Rotation pauses under the mouse, and stops when keyboard focus moves in.
       on(root, "pointerenter", (event) => {
-        if (event.pointerType === "mouse") {
+        if (event.pointerType === "mouse" && store.get().pauseOnHover) {
           autoplay.setPaused("hover", true)
         }
       }),
       on(root, "pointerleave", (event) => {
-        if (event.pointerType === "mouse") {
+        if (event.pointerType === "mouse" && store.get().pauseOnHover) {
           autoplay.setPaused("hover", false)
         }
       }),
@@ -756,6 +757,9 @@ function carouselApiBody(
     }
     if (state.interval !== before.interval) {
       writeInterval()
+    }
+    if (!state.pauseOnHover && before.pauseOnHover) {
+      autoplay.setPaused("hover", false)
     }
     if (state.page !== before.page) {
       autoplay.restart()
