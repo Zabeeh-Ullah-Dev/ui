@@ -37,11 +37,9 @@ const carouselFixture = {
   field: "Gift note",
 }
 
-// Carousel options a spec can set through the URL: ?per-view=3 lays out three
-// slides to a view, ?slides-per-page=2|auto groups them, ?align=center,
-// ?loop, ?orientation=vertical, ?playing starts rotating with ?interval=<ms>,
-// ?default-page=3, ?cancel=<page> cancels changes to that page, ?no-drag turns
-// dragging off, ?skip-snaps and ?drag-free.
+// Carousel options a spec can set through the URL, like ?per-view=3,
+// ?slides-per-page=2|auto, ?align=center, ?loop, ?playing with ?interval=<ms>,
+// ?default-page=3, ?cancel=<page>, ?no-drag, ?skip-snaps, ?drag-free and ?no-pause-on-hover.
 function carouselOptions() {
   const params = new URLSearchParams(location.search)
   const perPage = params.get("slides-per-page")
@@ -77,6 +75,7 @@ function carouselOptions() {
       ...(params.has("no-drag") && { drag: false }),
       ...(params.has("skip-snaps") && { skipSnaps: true }),
       ...(params.has("drag-free") && { dragFree: true }),
+      ...(params.has("no-pause-on-hover") && { pauseOnHover: false }),
     },
   }
 }
